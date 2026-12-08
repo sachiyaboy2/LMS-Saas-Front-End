@@ -11,7 +11,13 @@ export function LogoMark({ size = 36, muted = false }) {
       style={{ width: size, height: size, opacity: muted ? 0.75 : 1 }}
       aria-hidden="true"
     >
-      <img src="\dist\public\book.png" />
+      <img
+        src="/book.png"
+        alt=""
+        width={size}
+        height={size}
+        style={{ objectFit: "contain" }}
+      />
     </span>
   );
 }
