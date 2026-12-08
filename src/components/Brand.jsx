@@ -11,15 +11,7 @@ export function LogoMark({ size = 36, muted = false }) {
       style={{ width: size, height: size, opacity: muted ? 0.75 : 1 }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 64 64" width={size * 0.58} height={size * 0.58} fill="none">
-        <path
-          d="M17 17h30L21 47h30"
-          stroke="currentColor"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <img src="\dist\public\book.png" />
     </span>
   );
 }
@@ -39,7 +31,12 @@ export function Wordmark({ size = 20, muted = false, light = false }) {
   );
 }
 
-export function Brand({ light = false, size = 36, showWordmark = true, link = "/" }) {
+export function Brand({
+  light = false,
+  size = 36,
+  showWordmark = true,
+  link = "/",
+}) {
   return (
     <Link to={link} className="brand" aria-label="ZAVLEA home">
       <LogoMark size={size} />
@@ -78,12 +75,20 @@ export function AcademyMark({ academy, size = 40, radius }) {
   );
 }
 
-export function AcademyLockup({ academy, size = 36, subtitle = "Academy", light = false }) {
+export function AcademyLockup({
+  academy,
+  size = 36,
+  subtitle = "Academy",
+  light = false,
+}) {
   return (
     <div className="academy-lockup">
       <AcademyMark academy={academy} size={size} />
       <div className="academy-lockup-text">
-        <span className="academy-lockup-name" style={{ color: light ? "#fff" : undefined }}>
+        <span
+          className="academy-lockup-name"
+          style={{ color: light ? "#fff" : undefined }}
+        >
           {academy?.name || "Your academy"}
         </span>
         <span className="academy-lockup-sub">{subtitle}</span>
